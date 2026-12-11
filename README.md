@@ -22,3 +22,19 @@ For my CSE 4095 honors conversion, I added a Daily Puzzle to Cyber Heist. It giv
 - I verified the database update on a copy of an older SQLite database. The new tables were created and existing records were preserved.
 
 The full local test run passed **120 backend tests and 48 browser tests**. The frontend production build also passed.
+
+## Deployment
+
+[Play Cyber Heist on Railway](https://cyberheist4095-production-b86f28cb.up.railway.app/)
+
+I deployed Cyber Heist from GitHub to Railway. The first deployment tried to run the local development launcher and crashed because Node.js and npm were missing. I used Railway's deployment logs to diagnose the issue and switched to a Docker build that compiles the React frontend and serves it alongside the FastAPI backend. Once the backend started successfully, I connected the public Railway domain to port 8080.
+
+Cyber Heist uses SQLite to store accounts, coins, hint use, and Daily Puzzle completion. SQLite needs a persistent Railway volume to keep those records across redeploys.
+
+## AI Use
+
+I used AI as a coding and debugging assistant. I defined the Daily Puzzle rules and used `TODO.md` to break the feature into smaller tasks. I prompted AI to help draft and revise the Python and React changes, update the Markdown documentation, and troubleshoot deployment errors.
+
+I also used AI to help write and run pytest and Playwright tests, review security risks, and check dependencies for known vulnerabilities. For the Daily Puzzle, I focused on requiring sign-in, keeping the answer on the server, and preventing duplicate coin rewards even when the same account submits from two sessions at once.
+
+I manually reviewed the changes and checked the deployed site in my browser. I used automated test results and Railway logs alongside my own review to verify the feature and troubleshoot issues.
